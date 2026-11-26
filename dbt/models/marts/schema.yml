@@ -42,3 +42,35 @@ models:
           - not_null
           - relationships:            # no orphan products
               arguments: {to: ref('dim_product'), field: product_id}
+
+  - name: mart_sales_region_month
+    columns:
+      - name: ym
+        tests: [not_null]
+      - name: region
+        tests: [not_null]
+      - name: revenue
+        tests: [not_null]
+
+  - name: mart_top5_products_per_category
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: category
+        tests: [not_null]
+      - name: category_rank
+        tests: [not_null]
+
+  - name: mart_revenue_growth
+    columns:
+      - name: ym
+        tests: [unique, not_null]
+      - name: revenue
+        tests: [not_null]
+
+  - name: mart_top_customers
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: total_spending
+        tests: [not_null]
